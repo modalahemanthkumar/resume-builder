@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a professional resume with AI-powered writing assistance.">
+  <title>ResumeAI — Smart Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span> ResumeAI</a>
+    <div class="top-actions">
+      <button id="themeBtn" class="btn btn-ghost" type="button">☾ Theme</button>
+      <button id="printBtn" class="btn btn-primary" type="button">↓ Export PDF</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR CAREER, PRESENTED BETTER</p>
+        <h1>Build a resume that <span>opens doors.</span></h1>
+        <p class="hero-copy">Create, refine and save a professional resume with a little help from AI.</p>
+      </div>
+      <div class="hero-chip"><span class="pulse"></span> AI writing assistant</div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel editor-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">RESUME WORKSPACE</p><h2>Your information</h2></div>
+          <span class="step-label">01 / EDIT</span>
+        </div>
+        <form id="resumeForm">
+          <div class="section-title"><span>01</span><h3>Personal details</h3></div>
+          <div class="field-grid">
+            <label>Full name<input id="name" maxlength="100" placeholder="e.g. Hemanth Kumar" required></label>
+            <label>Email address<input id="email" type="email" maxlength="150" placeholder="you@example.com" required></label>
+            <label>Phone number<input id="phone" maxlength="30" placeholder="+91 98765 43210"></label>
+            <label>Location<input id="address" maxlength="120" placeholder="Chennai, India"></label>
+            <label class="wide">LinkedIn / Portfolio URL<input id="website" maxlength="250" type="url" placeholder="https://..."></label>
+          </div>
+
+          <div class="section-title"><span>02</span><h3>Professional summary</h3></div>
+          <label>Introduce yourself<textarea id="summary" rows="4" maxlength="2000" placeholder="A short introduction about your strengths and career goals..."></textarea></label>
+          <button class="btn btn-ai" type="button" data-ai="summary">✦ Generate with AI</button>
+
+          <div class="section-title"><span>03</span><h3>Education</h3></div>
+          <div class="field-grid">
+            <label>Degree / course<input id="degree" maxlength="120" placeholder="B.Tech — Computer Science"></label>
+            <label>College / university<input id="college" maxlength="160" placeholder="Your college name"></label>
+            <label>Graduation year<input id="year" maxlength="20" placeholder="2027"></label>
+            <label>Grade / CGPA<input id="grade" maxlength="30" placeholder="8.5 CGPA"></label>
+          </div>
+
+          <div class="section-title"><span>04</span><h3>Skills</h3></div>
+          <label>Skills (separate with commas)<textarea id="skills" rows="3" maxlength="1500" placeholder="HTML, CSS, JavaScript, Python, Communication"></textarea></label>
+          <button class="btn btn-ai" type="button" data-ai="skills">✦ Suggest skills with AI</button>
+
+          <div class="section-title"><span>05</span><h3>Experience & projects</h3></div>
+          <label>Internships, work or projects<textarea id="experience" rows="5" maxlength="3000" placeholder="Project name, what you built, technologies used and your contribution..."></textarea></label>
+          <button class="btn btn-ai" type="button" data-ai="experience">✦ Improve with AI</button>
+
+          <div class="save-row">
+            <label class="title-field">Resume title<input id="resumeTitle" maxlength="120" value="My Professional Resume" required></label>
+            <button class="btn btn-primary save-btn" type="submit">Save resume</button>
+          </div>
+        </form>
+        <div class="saved-block">
+          <div class="saved-heading"><h3>Saved resumes</h3><button id="refreshBtn" class="text-btn" type="button">Refresh</button></div>
+          <div id="savedResumes" class="saved-list"><p class="muted">Loading saved resumes…</p></div>
+        </div>
+      </section>
+
+      <aside class="preview-column">
+        <div class="preview-top"><div><p class="eyebrow">LIVE PREVIEW</p><h2>Your resume</h2></div><span class="live-label"><span></span> Live</span></div>
+        <article class="resume-paper" id="resumePreview">
+          <div class="resume-header">
+            <h1 id="pName">Your Name</h1>
+            <p id="pContact">Email · Phone · Location</p>
+            <p id="pWebsite"></p>
+          </div>
+          <section class="resume-section"><h3>Profile</h3><p id="pSummary" class="resume-text">Your professional summary will appear here.</p></section>
+          <section class="resume-section"><h3>Education</h3><h4 id="pDegree">Your degree</h4><p id="pCollege" class="resume-text">College or university</p><p id="pYear" class="resume-meta"></p><p id="pGrade" class="resume-meta"></p></section>
+          <section class="resume-section"><h3>Skills</h3><p id="pSkills" class="resume-text">Your skills will appear here.</p></section>
+          <section class="resume-section"><h3>Experience & projects</h3><p id="pExperience" class="resume-text">Your projects and experience will appear here.</p></section>
+        </article>
+        <p class="preview-note">Tip: Use “Export PDF” to print or save your resume as a PDF.</p>
+      </aside>
+    </div>
+    <footer>ResumeAI · Make your next opportunity count.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
